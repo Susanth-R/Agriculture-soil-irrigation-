@@ -1,0 +1,177 @@
+{
+  "version": 1,
+  "author": "Smart Agriculture Advisory System",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 20,
+      "left": 20,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "soil",
+      "top": 330,
+      "left": 20,
+      "attrs": {
+        "label": "SOIL MOISTURE"
+      }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay",
+      "top": 300,
+      "left": 300,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd",
+      "top": 20,
+      "left": 350,
+      "attrs": {
+        "pins": "i2c",
+        "i2cAddress": "0x27"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "green",
+      "top": 440,
+      "left": 340,
+      "attrs": {
+        "color": "green",
+        "label": "PUMP ON"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rg",
+      "top": 450,
+      "left": 250,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "red",
+      "top": 520,
+      "left": 340,
+      "attrs": {
+        "color": "red",
+        "label": "DRY SOIL"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rr",
+      "top": 530,
+      "left": 250,
+      "attrs": {
+        "value": "220"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:3V3",
+      "soil:VCC",
+      "red",
+      []
+    ],
+    [
+      "esp:GND.1",
+      "soil:GND",
+      "black",
+      []
+    ],
+    [
+      "esp:34",
+      "soil:SIG",
+      "green",
+      []
+    ],
+    [
+      "esp:5V",
+      "lcd:VCC",
+      "red",
+      []
+    ],
+    [
+      "esp:GND.1",
+      "lcd:GND",
+      "black",
+      []
+    ],
+    [
+      "esp:21",
+      "lcd:SDA",
+      "blue",
+      []
+    ],
+    [
+      "esp:22",
+      "lcd:SCL",
+      "yellow",
+      []
+    ],
+    [
+      "esp:5V",
+      "relay:VCC",
+      "red",
+      []
+    ],
+    [
+      "esp:GND.1",
+      "relay:GND",
+      "black",
+      []
+    ],
+    [
+      "esp:26",
+      "relay:IN",
+      "purple",
+      []
+    ],
+    [
+      "esp:25",
+      "rg:1",
+      "green",
+      []
+    ],
+    [
+      "rg:2",
+      "green:A",
+      "green",
+      []
+    ],
+    [
+      "green:C",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "esp:27",
+      "rr:1",
+      "red",
+      []
+    ],
+    [
+      "rr:2",
+      "red:A",
+      "red",
+      []
+    ],
+    [
+      "red:C",
+      "esp:GND.1",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
+}
